@@ -1,0 +1,26 @@
+{
+  "entities": {
+    "UserUpgrades": {
+      "title": "UserUpgrades",
+      "description": "Permanent upgrades for weapons and player stats.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "weaponLevels": { 
+          "type": "array",
+          "items": { "type": "number" },
+          "description": "Array of weapon levels."
+        },
+        "coins": { "type": "number", "description": "Currency for upgrades" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["userId", "weaponLevels", "coins", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/upgrades/weapons": {
+      "schema": { "$ref": "#/entities/UserUpgrades" },
+      "description": "Weapon upgrades for the user."
+    }
+  }
+}
